@@ -213,9 +213,14 @@ _NET = None
 def get_net():
     global _NET
     if _NET is None:
-        if not PROMPT_MODEL_PATH.exists():
-            train_prompt_net()
-        _NET = PromptNet.load(PROMPT_MODEL_PATH)
+        try:
+            if PROMPT_MODEL_PATH.exists():
+                _NET = PromptNet.load(PROMPT_MODEL_PATH)
+                return _NET
+        except Exception:
+            pass
+        # Файла нет или он повреждён — обучаем прямо в памяти (без записи).
+        _NET = train_prompt_net()
     return _NET
 
 
@@ -238,7 +243,10 @@ def train_prompt_net(epochs=500):
             m[k] = 0.9 * m[k] + 0.1 * g
             v[k] = 0.999 * v[k] + 0.001 * g * g
             ps[k] -= 0.02 * (m[k] / (1 - 0.9 ** t)) / (np.sqrt(v[k] / (1 - 0.999 ** t)) + 1e-8)
-    net.save(PROMPT_MODEL_PATH)
+    try:
+        net.save(PROMPT_MODEL_PATH)
+    except Exception:
+        pass  # хостинг может запретить запись — работаем в памяти
     return net
 
 
@@ -766,9 +774,12 @@ def generate_image(prompt: str, style: str = "Авто", seed: int | None = None
     arr *= vig[..., None]
     img = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB")
 
-    GALLERY_PATH.mkdir(parents=True, exist_ok=True)
-    out_path = GALLERY_PATH / f"voidechoise_{seed}.png"
-    img.save(out_path, "PNG", optimize=True)
+    try:
+        GALLERY_PATH.mkdir(parents=True, exist_ok=True)
+        out_path = GALLERY_PATH / f"voidechoise_{seed}.png"
+        img.save(out_path, "PNG", optimize=True)
+    except Exception:
+        out_path = None  # хостинг может запретить запись — картинка всё равно вернётся
     buf = io.BytesIO()
     img.save(buf, "PNG", optimize=True)
     uri = "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
@@ -2110,7 +2121,12 @@ async def images_generations(req: Request,
         raise HTTPException(400, "Пустой prompt")
     seed = body.get("seed")
     size = 1024 if str(body.get("size", "")).startswith("1024") else 768
-    path, uri = generate_image(prompt, style="Авто", seed=seed, size=size)
+    try:
+        path, uri = generate_image(prompt, style="Авто", seed=seed, size=size)
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        raise HTTPException(500, f"Генерация изображения: {type(e).__name__}: {e}")
     user["images"] = user.get("images", 0) + 1
     STATS["images"] = STATS.get("images", 0) + 1
     _save_all()

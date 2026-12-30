@@ -1,1 +1,12 @@
-{}
+{
+  "vde_0c70b8277d93de5d63853ce2addcbb688d537c0d": {
+    "uid": "VD-Z8FY78",
+    "username": "localtest2",
+    "salt": "08fe0238b49f09bf9a27ada1825b0183",
+    "hash": "14664eaaf45ed58b6d97639e884ee84b31280bf414848e1664104d2ba91196e4",
+    "created": 1798633782,
+    "calls": 1,
+    "images": 1,
+    "friends": []
+  }
+}
