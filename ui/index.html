@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>voidechoise.com — твоя нейросеть твои запросы</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="icon" href="/static/favicon.ico">
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true">
+    <div class="blob blob-a"></div><div class="blob blob-b"></div><div class="blob blob-c"></div>
+    <div class="grain"></div>
+  </div>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">◈</span>
+        <span class="brand-copy">
+          <span class="brand-name">voidechoise <i>AI</i></span>
+          <span class="brand-tagline">твоя нейросеть твои запросы</span>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a href="#how">Как это работает</a>
+        <a href="#friends">Друзья</a>
+        <a href="#api">API</a>
+        <a href="#getkey" class="nav-cta">Получить ключ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-badge"><i></i> Бесплатно · без карты · ключ за 10 секунд</div>
+      <h1>Твоя нейросеть.<br><em>Твои запросы.</em></h1>
+      <p>Создай аккаунт и получи персональный API-ключ для приложения voidechoise AI.
+         Общение, память, поиск в сети и генерация картинкок — без подписки и лимитов оплаты.</p>
+      <div class="hero-actions">
+        <a href="#getkey" class="btn-primary">Получить бесплатный ключ →</a>
+        <a href="/download" class="btn-soft" id="heroDownload">⬇ Скачать приложение&nbsp;<span id="dlSize"></span></a>
+      </div>
+      <div class="stats" id="stats">
+        <div><b id="stUsers">—</b><span>зарегистрировано</span></div>
+        <div><b id="stMsgs">—</b><span>сообщений</span></div>
+        <div><b id="stImgs">—</b><span>картинок создано</span></div>
+      </div>
+    </section>
+
+    <section class="cards" id="how">
+      <div class="card">
+        <div class="card-ico">◈</div>
+        <h3>Живой диалог</h3>
+        <p>Нейросеть понимает контекст, помнит ваши сообщения и подстраивается под запросы.</p>
+      </div>
+      <div class="card">
+        <div class="card-ico">✧</div>
+        <h3>Генерация картинок</h3>
+        <p>Опишите идею текстом — voidechoise Vision создаст изображение по вашему запросу.</p>
+      </div>
+      <div class="card">
+        <div class="card-ico">🔎</div>
+        <h3>Поиск и факты</h3>
+        <p>Находит источники в сети, сверяет факты и отвечает со ссылками на подтверждения.</p>
+      </div>
+    </section>
+
+    <section class="getkey" id="getkey">
+      <div class="glass-panel">
+        <div class="panel-left">
+          <div class="section-title">ШАГ 1 · РЕГИСТРАЦИЯ</div>
+          <h2>Получи свой ключ</h2>
+          <p>Введите имя и пароль — ключ создастся мгновенно и сразу появится справа.
+             Никакой оплаты, привязки карты или подтверждения почты.</p>
+          <div class="steps">
+            <div><span>1</span> Зарегистрируйся или войди</div>
+            <div><span>2</span> Скопируй ключ <code>vde_…</code></div>
+            <div><span>3</span> Вставь в voidechoise AI → Настройки → Совместимый API</div>
+          </div>
+        </div>
+
+        <div class="panel-right">
+          <div class="tabs">
+            <button class="tab active" data-tab="register">Регистрация</button>
+            <button class="tab" data-tab="login">Войти</button>
+          </div>
+
+          <form id="authForm">
+            <label>ИМЯ ПОЛЬЗОВАТЕЛЯ</label>
+            <input id="username" type="text" placeholder="например, alex" autocomplete="username" required>
+            <label>ПАРОЛЬ</label>
+            <input id="password" type="password" placeholder="минимум 6 символов" autocomplete="new-password" required>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
+            <button class="btn-primary full" id="submitBtn" type="submit">Создать бесплатный ключ</button>
+            <div class="form-msg" id="formMsg"></div>
+          </form>
+
+          <div class="key-result hidden" id="keyResult">
+            <div class="key-label">ТВОЙ ПЕРСОНАЛЬНЫЙ ID</div>
+            <div class="key-box">
+              <code id="uidText"></code>
+              <button class="copy-btn" id="copyUidBtn" title="Скопировать ID">⧉</button>
+            </div>
+            <div class="key-hint">Сообщи этот ID другу, чтобы он нашёл тебя в чате.</div>
+            <div class="key-label" style="margin-top:14px">ТВОЙ БЕСПЛАТНЫЙ КЛЮЧ</div>
+            <div class="key-box">
+              <code id="keyText"></code>
+              <button class="copy-btn" id="copyBtn" title="Скопировать">⧉</button>
+            </div>
+            <div class="key-hint">Скопируйте ключ и вставьте в приложение voidechoise AI.</div>
+            <a href="/download" class="btn-primary full">⬇ Скачать voidechoise AI</a>
+            <button class="btn-soft full" id="meBtn">Проверить ключ</button>
+            <div class="me-info" id="meInfo"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="friends" id="friends">
+      <div class="section-title">ОБЩЕНИЕ</div>
+      <h2>Чаты с друзьями</h2>
+      <p class="friends-lead">У каждого зарегистрированного есть свой персональный ID <code>VD-XXXXXX</code>.
+         Добавь друга по ID или имени и переписывайся прямо здесь.</p>
+      <div class="messenger glass-panel">
+        <div class="mess-side">
+          <div class="me-card" id="meCard">Войдите или зарегистрируйтесь выше, чтобы получить ID</div>
+          <div class="add-friend">
+            <input id="friendQuery" type="text" placeholder="ID друга (VD-…) или имя">
+            <button class="btn-primary" id="addFriendBtn">Добавить</button>
+          </div>
+          <div class="friend-msg" id="friendMsg"></div>
+          <div class="friend-list" id="friendList"></div>
+        </div>
+        <div class="mess-chat">
+          <div class="mess-chat-head" id="chatHead">Выберите друга слева</div>
+          <div class="mess-messages" id="chatMessages"></div>
+          <div class="mess-input">
+            <input id="chatInput" type="text" placeholder="Написать сообщение…" disabled>
+            <button class="btn-primary" id="chatSendBtn" disabled>Отправить</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="api" id="api">
+      <div class="section-title">ДЛЯ ПРИЛОЖЕНИЯ VOIDECHOISE AI</div>
+      <h2>Подключение за 30 секунд</h2>
+      <div style="margin: 0 0 24px"><a href="/download" class="btn-primary">⬇ Скачать приложение voidechoise AI</a></div>
+      <div class="api-grid">
+        <div class="api-card">
+          <span class="api-num">01</span>
+          <h4>Выбери «Совместимый API»</h4>
+          <p>В меню Настройки → Базовая модель нажми «Совместимый API».</p>
+        </div>
+        <div class="api-card">
+          <span class="api-num">02</span>
+          <h4>Вставь адрес и ключ</h4>
+          <p><code>http://127.0.0.1:8080/v1</code><br>и ключ <code>vde_…</code></p>
+        </div>
+        <div class="api-card">
+          <span class="api-num">03</span>
+          <h4>Модели</h4>
+          <p>Чат: <code>voidechoise-chat</code><br>Картинки: <code>voidechoise-vision</code></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+    <section class="versions" id="versions">
+      <div class="section-title">ВЕРСИИ ПРИЛОЖЕНИЯ</div>
+      <h2>Выбрать версию</h2>
+      <div class="version-list">
+        <div class="version-item current">
+          <div class="ver-info">
+            <span class="ver-badge new">НОВАЯ · ТЕКУЩАЯ</span>
+            <h3>voidechoise AI 2.0</h3>
+            <p>Своя нейросеть voidechoise, бесплатный ключ, генерация картинок, чаты с друзьями и персональный ID.</p>
+          </div>
+          <a href="/download/new" class="btn-primary">⬇ Скачать новую <span id="verNewSize"></span></a>
+        </div>
+        <div class="version-item old">
+          <div class="ver-info">
+            <span class="ver-badge old-badge">СТАРАЯ</span>
+            <h3>voidechoise AI 1.0</h3>
+            <p>Ранняя офлайн-версия: локальный диалог и шаблонная отрисовка. Рекомендуется только для совместимости.</p>
+          </div>
+          <a href="/download/old" class="btn-soft">⬇ Скачать старую <span id="verOldSize"></span></a>
+        </div>
+      </div>
+    </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>◈ voidechoise.com · твоя нейросеть твои запросы</span>
+      <span>Бесплатный ключ по регистрации · OpenAI-совместимый API</span>
+    </div>
+  </footer>
+
+  <div class="toast hidden" id="toast"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
